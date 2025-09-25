@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: chatbot-test-app-52-model-config
+data:
+  MODEL_ENDPOINT: "${{ steps['fetch-model-server-from-catalog'].output.entity.metadata.annotations."rhdh.modelcatalog.io/internal-service-url" if parameters.modelServer === 'Choose from the Catalog model server(s)' else parameters.modelEndpoint }}"
+  MODEL_NAME: "granite-31-8b-lab-v1-140-version-1"
